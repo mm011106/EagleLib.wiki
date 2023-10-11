@@ -1,4 +1,6 @@
 == 概要　==
+16bitDAC DAC80501をドライブします。
+
 詳しくは[https://www.ti.com/product/ja-jp/DAC80501 データシート]を参照してください。
 
 ;項目 1
