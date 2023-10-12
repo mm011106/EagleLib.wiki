@@ -19,7 +19,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 
 == メソッド ==
 
-=== インスタンスに対する処理 ==
+=== インスタンスに対する処理 ===
 ; acquire()
 : <code>bool EhLcd::acquire(void);</code>
 :: eh_LCDインスタンスを占有するための処理を行います。
