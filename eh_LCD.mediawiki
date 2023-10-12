@@ -9,8 +9,8 @@ LCDへの書き込み作業を分散させるため、100Hzのクロック信号
 具体的には、clk_in()メソッドを100Hz周期のタイマ割り込みルーチンで呼び出すことでこのクラスに時間の概念を導入します。
 clk_in()内部では100Hzの周期(10ms)を１つのスレッドとし、さらに10スレッドを１フレーム(100ms)として動作しており、1フレームでLCD表示内容の全てがリフレッシュされるようになっています。
 
-1スレッドごとに別々の表示部分（たとえば、タイマの残時間表示や液面表示）が順次書き込まれ１フレーム時間で全ての表示が更新されます。
-表示内容の値更新は表示のタイミングとは関係なく随時可能です。ただし、その変更が実際に表示されるまでには最大１フレーム時間かかります。
+1スレッドごとに別々の表示部分（たとえば、タイマの残時間表示や液面表示）が順次LCDに書き込まれ１フレーム時間で全ての表示が更新されます。
+表示内容の値更新は表示処理中以外の時間で可能です(isReady()を使って確認してください)。その変更が実際に表示されるまでには最大１フレーム時間かかります。
 
 実際の表示に関する作業はclk_in()メソッドで全て実行されるので、ユーザはセッターを用いて表示内容のデータをセットするだけです。
 付随する機能として、起動時の「スプラッシュスクリーン」の表示や、起動時のハードウエアエラー表示の機能もあります。
@@ -19,6 +19,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 
 == メソッド ==
 
+=== インスタンスに対する処理 ==
 ; acquire()
 : <code>bool EhLcd::acquire(void);</code>
 :: eh_LCDインスタンスを占有するための処理を行います。
@@ -63,6 +64,24 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: 表示データが更新されていない場合はLCDへの書き込みは行われません。
 <br></br>
 
+; activateDisplay()
+: <code>void EhLcd::activateDisplay(const bool active);</code>
+:: ディスプレイの表示処理をアサート・ネゲートします
+:: clk_in()を内部での表示処理を実行するかどうかを指定します。
+: 引数 1 :  active
+:: True 表示処理が実行されます  ／  False 表示処理は実行されません
+<br></br>
+        
+; setVacateI2Cbus()
+: <code>void EhLcd::setVacateI2Cbus(const bool flag);</code>
+:: I2Cバスを明け渡します。
+:: 実際には一番I2Cバスを利用している時間が長いLCD表示処理を行わないことでI2Cバスを擬似的に解放します。
+: 引数 1 :  flag
+:: True I2Cバスを明け渡します  ／  False I2Cバスを利用します
+<br></br>
+
+=== システム起動時の表示処理 ===
+
 ; showSplash()
 : <code>void EhLcd::showSplash(const char *message);</code>
 :: 起動時の「スプラッシュスクリーン」を表示します。約2秒間表示されます。
@@ -79,16 +98,16 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: ここで渡したエラーコードをそのまま表示します
 <br></br>
 
-; activateDisplay()
-: <code>void activateDisplay(const bool active);</code>
-:: ディスプレイの表示処理をアサート・ネゲートします
-:: clk_in()を内部での表示処理を実行するかどうかを指定します。
-: 引数 1 :  active
-:: True 表示処理が実行されます  ／  False 表示処理は実行されません
+; writeFrame()
+: <code>void EhLcd::writeFrame(void);</code>
+:: 表示の固定部分を書き込みます。起動後最初に１回実行します。
+:: この処理はclk_in()メソッドの管理外です。
 <br></br>
 
+=== 表示内容のプロパティ変更 ===
+
 ; setBlink()
-: <code>void setBlink(const EDisplayItemName item, const bool mode);</code>
+: <code>void EhLcd::setBlink(const EDisplayItemName item, const bool mode);</code>
 :: 指定された表示内容を「ブリンクモード」に設定します
 : 引数 1 :  EDisplayItemName item
 :: 表示内容を指定します（列挙型）
@@ -97,7 +116,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 <br></br>
 
 ; setVisible()
-: <code>void setVisible(const EDisplayItemName item, const bool visible);</code>
+: <code>void EhLcd::setVisible(const EDisplayItemName item, const bool visible);</code>
 :: 指定された表示内容を表示・非表示に設定します
 : 引数 1 :  EDisplayItemName item
 :: 表示内容を指定します（列挙型）
@@ -105,6 +124,66 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: True 表示します  ／  False 非表示にします
 <br></br>
 
+; setText() '''非推奨'''
+: <code>void EhLcd::setText(const EDisplayItemName item, const String& Value);</code>
+:: 指定された表示内容に指定したテキストを直接書き込みます<br></br>このメソッドの使用はできるだけ避けてください
+: 引数 1 :  EDisplayItemName item
+:: 表示内容を指定します（列挙型）
+: 引数 2 :  value（参照渡し）
+:: 表示内容
+<br></br>
+
+=== 表示内容の設定 ===
+
+; setLevel()
+: <code>void EhLcd::setLevel(const uint16_t value);</code>
+:: 液面表示（数値表示）の値を更新します
+: 引数 :  value
+:: 値を0.1％単位で指定します  例：10.5% -> value=105
+<br></br>
+
+; setBargraph()
+: <code>void EhLcd::setBargraph(const uint16_t value);</code>
+:: 液面表示（バーグラフ）の値を更新します
+: 引数 :  value
+:: 値を0.1％単位で指定します  例：10.5% -> value=105
+<br></br>
+
+; setSensorlength()
+: <code>void EhLcd::setSensorlength(const uint8_t value);</code>
+:: センサ長表示の値を更新します
+: 引数 :  value
+:: 値をインチ単位で指定します 
+<br></br>
+
+; setTimerperiod()
+: <code>void EhLcd::setTimerperiod(const uint8_t value);</code>
+:: タイマ周期表示の値を更新します
+: 引数 :  value
+:: 値を分単位で設定します
+<br></br>
+
+; setTimerRemain()
+: <code>void EhLcd::setTimerRemain(const uint8_t value);</code>
+:: タイマの残り時間の値を更新します
+: 引数 :  value
+:: 値を分単位で設定します
+<br></br>
+
+; setMeasMode()
+: <code>void EhLcd::setMeasMode(const EModes meas_mode);</code>
+:: 計測モード表示を更新します
+: 引数 :  meas_mode
+:: 測定モードを列挙型で指定します
+<br></br>
+
+
+; setError()
+: <code>void EhLcd::setError(const bool error);</code>
+:: 計測中のセンサエラー表示を行います
+: 引数 :  error
+:: True ERROR表示します  ／  False 通常表示にします
+<br></br>
 
 
 ; setVoltage()
@@ -123,21 +202,9 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 
 <br></br>
 
-        void setVisible(const EDisplayItemName item, const bool visible);
-        void setText(const EDisplayItemName item, const String& Value);
-
-        // 表示内容を数値で指定するセッター
-
-        bool setLevel(const uint16_t value);
-        bool setBargraph(const uint16_t value);
-        void setSensorlength(const uint8_t value);
-        void setTimerperiod(const uint8_t value);
-        void setTimerRemain(const uint8_t value);
-        void setMeasMode(const EModes meas_mode);
 
         //  その他
 
         void setError(const bool error);
-        void writeFrame(void);
-        void setVacateI2Cbus(const bool flag);
+
 
