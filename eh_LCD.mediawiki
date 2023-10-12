@@ -71,7 +71,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 : 引数 1 :  active
 :: True 表示処理が実行されます  ／  False 表示処理は実行されません
 <br></br>
-        
+
 ; setVacateI2Cbus()
 : <code>void EhLcd::setVacateI2Cbus(const bool flag);</code>
 :: I2Cバスを明け渡します。
