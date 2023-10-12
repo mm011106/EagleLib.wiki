@@ -32,7 +32,25 @@ DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 デ�
 : 戻り値　
 :: DACが正常に初期化を終えればTrueを返し、失敗すればFalseです
 :: 内部Vrefの動作のためには規定の電源電圧が必要です。電源電圧が規定より低い場合Vrefが動作せず初期化が失敗する場合があります。
+<br></br>
 
+; setVoltage()
+: 書式１　　<code>bool DAC80501::setVoltage(const uint16_t output, const uint32_t i2c_frequency)</code>
+: 書式２　　<code>bool DAC80501::setVoltage(const float output,const uint32_t i2c_frequency)</code>
+::DACの出力電圧を設定します。
+
+: 引数　1 : 　output
+:: 出力値を指定します。
+:: 書式１では16bitのバイナリ値を指定します。0x0000で0V、0xFFFFで２．５Vが出力されます。
+:: 書式2では出力電圧をfloatで指定します。
+
+: 引数　2 : i2c_frequency
+:: I2Cバスの動作周波数を設定します。引数がなければデフォルト(100kHz)となります。
+
+: 戻り値　
+:: DACデバイスのインスタンスの作成、I2Cバスの確保が完了できればTrueを返し、失敗すればFalseです
+
+<br></br>
 
 
 
