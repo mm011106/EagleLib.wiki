@@ -68,6 +68,8 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 : <code>void EhLcd::showSplash(const char *message);</code>
 :: 起動時の「スプラッシュスクリーン」を表示します。約2秒間表示されます。
 :: この処理はclk_in()メソッドの管理外です。
+: 引数　1 : 　*message
+:: ここで渡した文字列がスプラッシュスクリーンの２行目に表示されます。最大長さは16文字
 <br></br>
 
 ; setVoltage()
