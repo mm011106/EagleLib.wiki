@@ -1,9 +1,9 @@
-== 概要　==
-I2Cバス経由で　Seeed製　Grove-16x2LCD　をドライブします。
+== 概要 ==
+I2Cバス経由で Seeed製 Grove-16x2LCD をドライブします。
 Grove-16x2のドライバ<code>rgb_lcd</code>の派生クラスです。
 液面計用に設計されたドライバで、内部に表示内容のバッファを保持しており表示内容の更新と実際のLCDへの書き込みを別々に行うように設計されています。表示内容によりLCD上への書き込み頻度が異なるため、LCDへの書き込み作業は分散して行うようになっています。これによりLCD表示更新時のI2Cバスの占有を避けています。
 
-== 動作　==
+== 動作 ==
 LCDへの書き込み作業を分散させるため、100Hzのクロック信号を入力してそのタイミングにより時分割で表示処理を行います。
 
 具体的には、clk_in()メソッドを100Hz周期のタイマ割り込みルーチンで呼び出すことでこのクラスに時間の概念を導入します。
@@ -17,42 +17,41 @@ clk_in()内部では100Hzの周期(10ms)を１つのスレッドとし、さら�
 
 LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Series/ メーカwebページ]を参照してください。
 
-== メソッド　==
+== メソッド ==
 
 ; acquire()
 : <code>bool EhLcd::acquire(void);</code>
-::　eh_LCDインスタンスを占有するための処理を行います。
-: 戻り値　
-::　占有できればTrueを返し、失敗すればFalseです
+:: eh_LCDインスタンスを占有するための処理を行います。
+: 戻り値 
+:: 占有できればTrueを返し、失敗すればFalseです
 <br></br>
 
 ; free()
 : <code>void EhLcd::free(void);</code>
-::　占有したeh_LCDインスタンスを解放する処理を行います。
-::　解放は即座に行われず、一定の時間を過ぎた後に実行されます。
+:: 占有したeh_LCDインスタンスを解放する処理を行います。
+:: 解放は即座に行われず、一定の時間を過ぎた後に実行されます。
 <br></br>
 
 ; isAvailable()
 : <code>bool EhLcd::isAvailable(void);</code>
-::　eh_LCDインスタンスが占有されているかどうかを返します。
-: 戻り値　
-::　使える(占有されていない)ならTrueを返し、使用中ならFalseです
+:: eh_LCDインスタンスが占有されているかどうかを返します。
+: 戻り値 
+:: 使える(占有されていない)ならTrueを返し、使用中ならFalseです
 <br></br>
 
 ; isReady()
 : <code>bool EhLcd::isReady(void);</code>
 :: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。<br></br>LCDへの書き込み動作中にインスタンスに他の仕事をさせると表示がおかしくなる可能性があるので、確実性を得るために状態を確認するようにしてください。
-: 戻り値　
-::　処理を受け入れ可能ならTrueを返し、作業中ならFalseです
+: 戻り値 
+:: 処理を受け入れ可能ならTrueを返し、作業中ならFalseです
 <br></br>
 
 ; init()
 : <code>bool EhLcd::init(void)</code>
 :: LCDを初期化します。バーグラフ表示に必要なキャラクタ表示RAMにデータを書き込みます
-: 戻り値　
-::　常にTrue
+: 戻り値 
+:: 常にTrue
 <br></br>
-
 
 ; clk_in()
 : <code>void EhLcd::clk_in(void);</code>
@@ -68,35 +67,62 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 : <code>void EhLcd::showSplash(const char *message);</code>
 :: 起動時の「スプラッシュスクリーン」を表示します。約2秒間表示されます。
 :: この処理はclk_in()メソッドの管理外です。
-: 引数　1 : 　message
+: 引数 1 :  message
 :: ここで渡した文字列がスプラッシュスクリーンの２行目に左詰で表示されます。最大長さは16文字です。
 <br></br>
+
+; showHardwareError()
+: <code>void EhLcd::showHardwareError(const uint8_t error_code);</code>
+:: 起動時のハードウエアチェックの結果エラーがあった場合にエラーを表示します。
+:: この処理はclk_in()メソッドの管理外です。
+: 引数 1 :  error_code
+:: ここで渡したエラーコードをそのまま表示します
+<br></br>
+
+; activateDisplay()
+: <code>void activateDisplay(const bool active);</code>
+:: ディスプレイの表示処理をアサート・ネゲートします
+:: clk_in()を内部での表示処理を実行するかどうかを指定します。
+: 引数 1 :  active
+:: True 表示処理が実行されます  ／  False 表示処理は実行されません
+<br></br>
+
+; setBlink()
+: <code>void setBlink(const EDisplayItemName item, const bool mode);</code>
+:: 指定された表示内容を「ブリンクモード」に設定します
+: 引数 1 :  EDisplayItemName item
+:: 表示内容を指定します（列挙型）
+: 引数 2 :  bool mode
+:: True ブリンク（点滅）に指定  ／  False 固定表示
+<br></br>
+
+; setVisible()
+: <code>void setVisible(const EDisplayItemName item, const bool visible);</code>
+:: 指定された表示内容を表示・非表示に設定します
+: 引数 1 :  EDisplayItemName item
+:: 表示内容を指定します（列挙型）
+: 引数 2 :  bool visible
+:: True 表示します  ／  False 非表示にします
+<br></br>
+
+
 
 ; setVoltage()
 : 書式１ <code>bool DAC80501::setVoltage(const uint16_t output, const uint32_t i2c_frequency)</code>
 : 書式２ <code>bool DAC80501::setVoltage(const float output, const uint32_t i2c_frequency)</code>
 ::DACの出力電圧を設定します。
 
-: 引数　1 : 　output
+: 引数 1 :  output
 :: 出力値を指定します。<br></br>書式1では16bitのバイナリ値を指定します。0x0000で0V、0xFFFFで2.5Vが出力されます。<br></br>書式2では出力電圧を単位Vで指定します。
 
-: 引数　2 : i2c_frequency
+: 引数 2 : i2c_frequency
 :: I2Cバスの動作周波数を設定します。引数がなければデフォルト(100kHz)となります。
 
-: 戻り値　
+: 戻り値 
 :: 出力値の設定が正常に完了すればTrueを返し、失敗すればFalseです
 
 <br></br>
 
-
-        void clk_in(void);
-        void showSplash(const char *message);
-        void showHardwareError(const uint8_t error_code);
-        void activateDisplay(const bool active);
-
-        // 表示アイテムの直接操作
-
-        void setBlink(const EDisplayItemName item, const bool mode);
         void setVisible(const EDisplayItemName item, const bool visible);
         void setText(const EDisplayItemName item, const String& Value);
 
