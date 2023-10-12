@@ -1,10 +1,25 @@
 == 概要　==
-16bitDAC DAC80501をドライブします。
+I2Cバス経由で　16bitDAC DAC80501をドライブします。
+このドライバでは以下のことが可能です。
+* DACと通信の開始(begin())
+* DACの初期化(init())
+* 出力設定（電圧値による）(setVoltage())
+* 出力設定（バイナリ値による）(setVoltage())
 
-詳しくは[https://www.ti.com/product/ja-jp/DAC80501 データシート]を参照してください。
+DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 データシート]を参照してください。
 
-;項目 1
-: 定義 1
+== メソッド　==
+; begin()
+: <code>bool DAC80501::begin(uint8_t i2c_address, TwoWire *wire)</code>
+: 引数　1 : 　i2c_address
+:: DAC80501のアドレスを与えます。このアドレスに従ってI2Cバス上にあるDACデバイスのインスタンスが作成されます。
+: 引数　2 : 　*wire
+:: I2Cバスのインスタンスを与えます。通常　Wire.h　をincludeして ＆Wire を引数として与えればokです。
+: 戻り値　
+:: DACデバイスのインスタンスの作成、I2Cバスの確保が完了できればTrueを返し、失敗すればFalseです
+
+
+
 ;項目 2
 : 定義 2-1
 : 定義 2-2
