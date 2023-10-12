@@ -1,12 +1,24 @@
 == Welcome to the EagleLib wiki! ==
 
 == 提供しているClass ==
-* DAC80501 
-* eh_LCD
+* '''DAC80501'''
+::DAコンバータ　DAC80501(TI)のドライバです。アナログモニタ電圧出力に使用しています。
+
+* '''eh_LCD'''
+::16x2のLCDディスプレイを用いた液面計表示に特化したドライバです。Grove-16x2　LCDのドライバを継承したクラスです。
+
 * EH_LED
+::GPIOに接続したLEDのドライバです。液面計では操作用自照スイッチのLEDをドライブしており、点滅、点灯、消灯が設定できます。点滅周期を設定できます。
+
 * EH_switch
+::操作スイッチのドライバです。通常の押下操作（クリック)と長押しに対応しています。
+
 * measurement
+::液面センサをドライブしてその抵抗値を計測し、その結果から液面を計算します。１回計測、連続計測に対応しています。
+
 * measUintParameters.h
+::計測ユニット回路の設計パラメタをmeasurementクラスに反映させるためのパラメタ一覧です。measurementでincludeします。
+
 * ParameterStorage
 * statemachine
 * timeswitch
