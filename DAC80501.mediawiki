@@ -24,6 +24,7 @@ DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 デ�
 ; init()
 : <code>bool DAC80501::init(void)</code>
 :: DAC内部のレジスタにアクセスし、初期化を行います。ここでは、下記のように初期化されます。
+
 ** DACのレジスタに出力値を設定すると即座に出力電圧に反映されます(SYNC register)
 ** 内臓のVrefを利用します。パワーダウンモードをディスエイブルにします(CONFIG register)
 ** Vrefのデバイダを1/2に設定、出力BUFを2倍に設定(データシート図8−1参照） VFS=2.5Vに設定されます (GAIN register)　　
