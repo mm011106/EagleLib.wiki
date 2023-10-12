@@ -20,43 +20,48 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 == メソッド　==
 
 ; acquire()
-: <code>bool acquire(void);</code>
+: <code>bool EhLcd::acquire(void);</code>
 ::　eh_LCDインスタンスを占有するための処理を行います。
 : 戻り値　
 ::　占有できればTrueを返し、失敗すればFalseです
 <br></br>
 
 ; free()
-: <code>void free(void);</code>
+: <code>void EhLcd::free(void);</code>
 ::　占有したeh_LCDインスタンスを解放する処理を行います。
 ::　解放は即座に行われず、一定の時間を過ぎた後に実行されます。
 <br></br>
 
 ; isAvailable()
-: <code>bool isAvailable(void);</code>
+: <code>bool EhLcd::isAvailable(void);</code>
 ::　eh_LCDインスタンスが占有されているかどうかを返します。
 : 戻り値　
 ::　使える(占有されていない)ならTrueを返し、使用中ならFalseです
 <br></br>
 
 ; isReady()
-: <code>bool isReady(void);</code>
+: <code>bool EhLcd::isReady(void);</code>
 :: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。<br></br>LCDへの書き込み動作中にインスタンスに他の仕事をさせると表示がおかしくなる可能性があるので、確実性を得るために状態を確認するようにしてください。
 : 戻り値　
 ::　処理を受け入れ可能ならTrueを返し、作業中ならFalseです
 <br></br>
 
 ; init()
-: <code>bool DAC80501::init(void)</code>
-:: DAC内部のレジスタにアクセスし初期化を行います。ここでは下記のように初期化されます。<br></br>必要に応じて再設定を行ってください。
-
-* DACのレジスタに出力値を設定すると即座に出力電圧に反映されます(SYNC register)
-* 内臓のVrefを利用します。パワーダウンモードをディスエイブルにします(CONFIG register)
-* Vrefのデバイダを1/2に設定、出力BUFを2倍に設定(データシート図8−1参照） VFS=2.5Vに設定されます (GAIN register)　　
-
+: <code>bool EhLcd::init(void)</code>
+:: LCDを初期化します。バーグラフ表示に必要なキャラクタ表示RAMにデータを書き込みます
 : 戻り値　
-:: DACが正常に初期化を終えればTrueを返し、失敗すればFalseです
-:: 内部Vrefの動作のためには規定の電源電圧が必要です。電源電圧が規定より低い場合Vrefが動作せず初期化が失敗する場合があります。
+::　常にTrue
+<br></br>
+
+
+; clk_in()
+: <code>void clk_in(void);</code>
+:: クロックに同期した作業を行います。具体的には以下の作業です。
+* CLKをカウントして１フレーム10スレッドと分割し、それぞれのスレッドに番号を付けます
+* スレッドの番号に応じて、LCDへ書き込みを行います
+* 表示の点滅の処理を行います
+* インスタンスの占有・解放処理を行います
+::　表示データが更新されていない場合はLCDへの書き込みは行われません。
 <br></br>
 
 ; setVoltage()
@@ -77,9 +82,6 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 
 
         void clk_in(void);
-        bool isReady(void);
-        
-        bool init(void);
         void showSplash(const char *message);
         void showHardwareError(const uint8_t error_code);
         void activateDisplay(const bool active);
