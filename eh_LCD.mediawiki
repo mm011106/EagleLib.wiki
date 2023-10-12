@@ -5,27 +5,45 @@ Grove-16x2のドライバ<code>rgb_lcd</code>の派生クラスです。
 
 == 動作　==
 LCDへの書き込み作業を分散させるため、100Hzのクロック信号を入力してそのタイミングにより時分割で表示処理を行います。
-具体的には、clk_in()メソッドを10kHz周期のタイマ割り込みルーチンで呼び出すことでこのクラスに時間の概念を導入します。
+
+具体的には、clk_in()メソッドを100Hz周期のタイマ割り込みルーチンで呼び出すことでこのクラスに時間の概念を導入します。
 clk_in()内部では100Hzの周期(10ms)を１つのスレッドとし、さらに10スレッドを１フレーム(100ms)として動作しており、1フレームでLCD表示内容の全てがリフレッシュされるようになっています。
+
 1スレッドごとに別々の表示部分（たとえば、タイマの残時間表示や液面表示）が順次書き込まれ１フレーム時間で全ての表示が更新されます。
 表示内容の値更新は表示のタイミングとは関係なく随時可能です。ただし、その変更が実際に表示されるまでには最大１フレーム時間かかります。
-<br></br>
+
 実際の表示に関する作業はclk_in()メソッドで全て実行されるので、ユーザはセッターを用いて表示内容のデータをセットするだけです。
 付随する機能として、起動時の「スプラッシュスクリーン」の表示や、起動時のハードウエアエラー表示の機能もあります。
 
 LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Series/ メーカwebページ]を参照してください。
 
 == メソッド　==
-; begin()
-: <code>bool DAC80501::begin(uint8_t i2c_address, TwoWire *wire)</code>
-::指定されたI2Cバス上にある指定されたアドレスのDACデバイスのインスタンスが作成されます。
-: 引数　1 : 　i2c_address
-:: DAC80501のアドレスを与えます。
-: 引数　2 : 　*wire
-:: I2Cバスのインスタンスを与えます。通常　Wire.h　をincludeして ＆Wire を引数として与えればokです。
-: 戻り値　
-:: DACデバイスのインスタンスの作成、I2Cバスの確保が完了できればTrueを返し、失敗すればFalseです
 
+; acquire()
+: <code>bool acquire(void);</code>
+::　eh_LCDインスタンスを占有するための処理を行います。
+: 戻り値　
+::　占有できればTrueを返し、失敗すればFalseです
+<br></br>
+
+; free()
+: <code>void free(void);</code>
+::　占有したeh_LCDインスタンスを解放する処理を行います。
+::　解放は即座に行われず、一定の時間を過ぎた後に実行されます。
+<br></br>
+
+; isAvailable()
+: <code>bool isAvailable(void);</code>
+::　eh_LCDインスタンスが占有されているかどうかを返します。
+: 戻り値　
+::　使える(占有されていない)ならTrueを返し、使用中ならFalseです
+<br></br>
+
+; isReady()
+: <code>bool isReady(void);</code>
+:: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。<br></br>LCDへの書き込み動作中にインスタンスに他の仕事をさせると表示がおかしくなる可能性があるので、確実性を得るために状態を確認するようにしてください。
+: 戻り値　
+::　処理を受け入れ可能ならTrueを返し、作業中ならFalseです
 <br></br>
 
 ; init()
@@ -58,4 +76,32 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 <br></br>
 
 
+        void clk_in(void);
+        bool isReady(void);
+        
+        bool init(void);
+        void showSplash(const char *message);
+        void showHardwareError(const uint8_t error_code);
+        void activateDisplay(const bool active);
+
+        // 表示アイテムの直接操作
+
+        void setBlink(const EDisplayItemName item, const bool mode);
+        void setVisible(const EDisplayItemName item, const bool visible);
+        void setText(const EDisplayItemName item, const String& Value);
+
+        // 表示内容を数値で指定するセッター
+
+        bool setLevel(const uint16_t value);
+        bool setBargraph(const uint16_t value);
+        void setSensorlength(const uint8_t value);
+        void setTimerperiod(const uint8_t value);
+        void setTimerRemain(const uint8_t value);
+        void setMeasMode(const EModes meas_mode);
+
+        //  その他
+
+        void setError(const bool error);
+        void writeFrame(void);
+        void setVacateI2Cbus(const bool flag);
 
