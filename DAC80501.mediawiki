@@ -35,8 +35,8 @@ DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 デ�
 <br></br>
 
 ; setVoltage()
-: 書式１　　<code>bool DAC80501::setVoltage(const uint16_t output, const uint32_t i2c_frequency)</code>
-: 書式２　　<code>bool DAC80501::setVoltage(const float output, const uint32_t i2c_frequency)</code>
+: 書式１ <code>bool DAC80501::setVoltage(const uint16_t output, const uint32_t i2c_frequency)</code>
+: 書式２ <code>bool DAC80501::setVoltage(const float output, const uint32_t i2c_frequency)</code>
 ::DACの出力電圧を設定します。
 
 : 引数　1 : 　output
