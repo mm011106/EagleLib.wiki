@@ -186,25 +186,4 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 <br></br>
 
 
-; setVoltage()
-: 書式１ <code>bool DAC80501::setVoltage(const uint16_t output, const uint32_t i2c_frequency)</code>
-: 書式２ <code>bool DAC80501::setVoltage(const float output, const uint32_t i2c_frequency)</code>
-::DACの出力電圧を設定します。
-
-: 引数 1 :  output
-:: 出力値を指定します。<br></br>書式1では16bitのバイナリ値を指定します。0x0000で0V、0xFFFFで2.5Vが出力されます。<br></br>書式2では出力電圧を単位Vで指定します。
-
-: 引数 2 : i2c_frequency
-:: I2Cバスの動作周波数を設定します。引数がなければデフォルト(100kHz)となります。
-
-: 戻り値 
-:: 出力値の設定が正常に完了すればTrueを返し、失敗すればFalseです
-
-<br></br>
-
-
-        //  その他
-
-        void setError(const bool error);
-
 
