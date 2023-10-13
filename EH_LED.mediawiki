@@ -1,0 +1,91 @@
+== 概要 ==
+
+== 動作 ==
+
+== 注意事項 ==
+インスタンス化する時にLEDをドライブするポートを指定します。具体的には
+<code>EH_LED onBoardLED(PB3);</code>
+のようにします。
+
+== メソッド ==
+
+=== インスタンスに対する処理 ===
+; acquire()
+: <code>bool EH_LED::acquire(void);</code>
+:: EH_LEDインスタンスを占有するための処理を行います。
+: 戻り値 
+:: 占有できればTrueを返し、失敗すればFalseです
+<br></br>
+
+; free()
+: <code>void EH_LED::free(void);</code>
+:: 占有したインスタンスを解放する処理を行います。
+:: 解放は即座に行われず、一定の時間を過ぎた後に実行されます。
+<br></br>
+
+; isAvailable()
+: <code>bool EH_LED::isAvailable(void);</code>
+:: インスタンスが占有されているかどうかを返します。
+: 戻り値 
+:: 使える(占有されていない)ならTrueを返し、使用中ならFalseです
+<br></br>
+
+; isReady()
+: <code>bool EH_LED::isReady(void);</code>
+:: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。
+: 戻り値 
+:: 処理を受け入れ可能ならTrueを返し、作業中ならFalseです
+<br></br>
+
+; clk_in()
+: <code>void EH_LED::clk_in(void);</code>
+:: クロックに同期した作業を行います。具体的には以下の作業です。
+** LEDの点灯・消灯を実行します
+** 点滅モードの場合、点滅時間間隔をカウントし適当なタイミングでLEDを点灯・消灯します
+** インスタンスの占有・解放処理を行います
+<br></br>
+
+
+
+=== LEDの設定 ===
+; setMode()
+: <code>bool EH_LED::setMode(E_IllumiMode mode = DEFAULT_ILLUMI_MODE, uint16_t blink_period = DEFAULT_BLINK_PERIOD  );</code>
+:: LEDの動作モードを設定します。
+: 引数 1 : mode
+:: 点灯もしくは点滅を指定します
+: 引数 2 : blink_period
+:: 点滅の場合の点滅周期を設定します(10ms単位)<br></br>デフォルトは1秒
+: 戻り値 
+:: (点灯=1｜消灯=0)*2 + (点滅=1｜連続=0)
+<br></br>
+
+; turnOn()
+: <code>bool turnOn(void);</code>
+:: LEDを点灯します。
+: 戻り値 
+:: 常にTrue
+<br></br>
+
+; turnOff()
+: <code>bool turnOff(void);</code>
+:: LEDを消灯します。
+: 戻り値 
+:: 常にTrue
+<br></br>
+
+
+=== LEDのステータスを得る ===
+; getStatus()
+: <code>uint16_t EH_LED::getStatus(void);</code>
+:: LEDの状態を読み込みます
+: 戻り値 
+:: (点灯=1｜消灯=0)*2 + (点滅=1｜連続=0)
+<br></br>
+
+; getPortNumber()
+: <code>uint32_t EH_LED::getPortNumber(void);</code>
+:: LEDの接続されているポート番号を返します
+: 戻り値 
+:: ulPin
+<br></br>
+
