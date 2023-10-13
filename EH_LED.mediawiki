@@ -1,11 +1,17 @@
 == 概要 ==
+GPIOに接続したLEDをドライブします。<br></br>
+液面計では操作用自照スイッチのLEDをドライブしており、点滅、点灯、消灯が設定できます。点滅設定の場合、点滅周期を設定できます。
 
 == 動作 ==
+点滅の処理を行うため100Hzのクロック信号を入力する必要があります。<br></br>
+そのためにclk_in()メソッドを100Hz周期のタイマ割り込みルーチンで呼び出すように設定してください。
+インスタンスごとに独立して点滅周期を設定できます。
 
 == 注意事項 ==
 インスタンス化する時にLEDをドライブするポートを指定します。具体的には
 <code>EH_LED onBoardLED(PB3);</code>
-のようにします。
+のようにします。<br></br>
+インスタンス一つにLED一つ・GPIOポート一つが対応しています。GPIOがHiの時にLEDが点灯するような回路にしてください。
 
 == メソッド ==
 
@@ -60,14 +66,14 @@
 <br></br>
 
 ; turnOn()
-: <code>bool turnOn(void);</code>
+: <code>bool EH_LED::turnOn(void);</code>
 :: LEDを点灯します。
 : 戻り値 
 :: 常にTrue
 <br></br>
 
 ; turnOff()
-: <code>bool turnOff(void);</code>
+: <code>bool EH_LED::turnOff(void);</code>
 :: LEDを消灯します。
 : 戻り値 
 :: 常にTrue
