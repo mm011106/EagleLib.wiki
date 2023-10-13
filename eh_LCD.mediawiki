@@ -202,6 +202,9 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: 計測中のセンサエラー表示を行います
 : 引数 :  error
 :: True ERROR表示します  ／  False 通常表示にします
+:: 実際のエラー表示
+ | T : x x / X X   E : _ _ _ _ : F |
+ | - E R R O R -       9 9 9 . 9 % |
 <br></br>
 
 
