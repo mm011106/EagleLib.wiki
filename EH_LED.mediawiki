@@ -97,6 +97,6 @@ GPIOに接続したLEDをドライブします。<br></br>
 : <code>uint32_t EH_LED::getPortNumber(void);</code>
 :: LEDの接続されているポート番号を返します
 : 戻り値 
-:: ulPin
+:: Pin name
 <br></br>
 
