@@ -58,8 +58,7 @@ GPIOに接続したLEDをドライブします。<br></br>
 : <code>bool EH_LED::setMode(E_IllumiMode mode, uint16_t blink_period);</code>
 :: LEDの動作モードを設定します。
 : 引数 1 : mode
-:: 点灯もしくは点滅を指定します。省略時のデフォルトは「点灯」です。
-:: E_IllumiMode型は以下のように定義されています
+:: 点灯もしくは点滅を指定します。省略時のデフォルトは「点灯」です。<br></br>E_IllumiMode型は以下のように定義されています<br></br>
 ```
 enum class E_IllumiMode{
     CONT,       //  0:連続
