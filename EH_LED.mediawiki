@@ -19,7 +19,7 @@ GPIOに接続したLEDをドライブします。<br></br>
 ; acquire()
 : <code>bool EH_LED::acquire(void);</code>
 :: EH_LEDインスタンスを占有するための処理を行います。
-:: 占有処理は即座に行われず、この関数を実行した後のclk_in()で実行されます。
+<br></br>占有処理は即座に行われず、この関数を実行した後のclk_in()で実行されます。
 : 戻り値 
 :: 占有できればTrueを返し、失敗すればFalseです
 <br></br>
@@ -27,7 +27,7 @@ GPIOに接続したLEDをドライブします。<br></br>
 ; free()
 : <code>void EH_LED::free(void);</code>
 :: 占有したインスタンスを解放する処理を行います。
-:: 解放は即座に行われず、この関数を実行した後のclk_in()で実行されます。
+<br></br>解放は即座に行われず、この関数を実行した後のclk_in()で実行されます。
 <br></br>
 
 ; isAvailable()
