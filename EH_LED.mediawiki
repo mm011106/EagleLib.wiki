@@ -61,11 +61,11 @@ GPIOに接続したLEDをドライブします。<br></br>
 :: 点灯もしくは点滅を指定します
 :: E_IllumiMode型は以下のように定義されています
 :: <code>
-    enum class E_IllumiMode{
-        CONT,       //  0:連続
-        BLINK,      //  1:点滅
-    };
-    </code>
+::    enum class E_IllumiMode{
+::        CONT,       //  0:連続
+::        BLINK,      //  1:点滅
+::   };
+::    </code>
 : 引数 2 : blink_period
 :: 点滅の場合の点滅周期を1~200の範囲で設定します(10ms単位)<br></br>範囲を超えるとデフォルトが設定されます<br></br>デフォルトは100=1秒
 : 戻り値 
