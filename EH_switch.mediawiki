@@ -2,7 +2,7 @@
 PIOに接続されているスイッチの状態を観測し、クリック、長押し、押されている／いない　などの検出を行います。
 
 == 機能 ==
-* ワンクリックの検出
+* 1回のスイッチ操作（押してすぐ離す）の検出
 * 長押しの検出
 * ダブルクリックの検出（未実装：将来的拡張）
 * 押された　の検出
@@ -21,38 +21,48 @@ PIOの値が<code>HIGH</code>のとき、スイッチが押されていると判
 == メソッド ==
 === コンストラクタ ===
 
-<code>EH_SW object-name(PortNumber)</code>
+<code>EH_SW <EH_switch>(PortNumber)</code>
 :指定したポートにSWが接続されているものとして動作します。アクティブHIGH（スイッチ押下時にHIGH）としてください。<br></br>ポート番号は必須です。PA0,PB1などのSTM32での呼び名で指定します。
 
 
 === スイッチの状態読み込み ===
-*<code>bool getStatus(void)</code>   
+*<code>bool EH_switch::getStatus(void)</code>   
 ::リアルタイムでSWの押されている状況を得ます。
 :::False :スイッチが押されていない / True :スイッチが（今）押されている
 
-*<code>bool isPushed(void)</code>
+*<code>bool EH_switch::isPushed(void)</code>
 ::スイッチが押されたかどうかを得ます。
 ::このメソッドが呼び出されるまでにスイッチが押されたことがあるかどうかを返します。
 ::このメソッドを実行すると内部のフラグが'''実行時点で非同期にリセット'''されますので、状態を読み込めるのはスイッチの操作一回につき一度だけです。
 ::: False :スイッチが押されていない / True :スイッチが押された
 
-*<code>bool isReleased(void)</code>
+*<code>bool EH_switch::isReleased(void)</code>
 ::スイッチが離されたかどうかを得ます。
 ::このメソッドを実行すると内部のフラグが'''実行時点で非同期にリセット'''されますので、状態を読み込めるのはスイッチの操作一回につき一度だけです。
 :::False :スイッチが離されていない / True :スイッチが離された
 
 === 高機能検出 ===
-*<code>bool isClicked(void)</code>
+*<code>bool EH_switch::isClicked(void)</code>
 ::通常の押しボタン操作と判定したならTrueを返します。 <code>isReleased()</code>がTrueの時に実行して、押下モードを取得するために利用します。
 :::この関数の実行で内部の値はリセットはされない。
 
-*<code>bool isLongPressing(void)</code>
-::長押しと判断したならならTrueを返します。<br> </br>スイッチが押されている途中でも長押しと判断されればTrueになるので、リアルタイムに長押しされているかどうかを判別できる。
-::<code>isReleased()</code>がTrueの時に実行して、押下モードを取得するために利用します。
+*<code>bool EH_switch::isLongPressing(void)</code>
+::長押しと判断したならならTrueを返します。<br> </br>スイッチが押されている途中でも長押しと判断されればTrueになるので、リアルタイムに長押しされているかどうかを判別できます。 <code>isReleased()</code>がTrueの時に実行して、押下モードを取得するために利用します。
 :::この関数の実行で内部の値はリセットはされない。
 
-* <code>bool isDoubleClick()</code>　未実装
+* <code>bool EH_switch::isDoubleClick()</code>　未実装
 
 === 状態リセット ===
-*<code>void clearStatus()</code>
+*<code>void EH_switch::clearStatus()</code>
 :: (非同期処理)　内部ステータスを全てクリア<br> </br>スイッチの読み取り処理が終わったら'''必ず'''実行すること
+
+=== 時間計測 ===
+*<code>void EH_switch::clk_in(void)</code>
+
+:: クロックに同期した作業を行います。具体的には以下の作業です。
+:* CLKをカウントして１フレーム10スレッドと分割し、それぞれのスレッドに番号を付けます
+:* スレッドの番号に応じて、LCDへ書き込みを行います
+:* 表示の点滅の処理を行います
+:* インスタンスの占有・解放処理を行います
+:: 表示データが更新されていない場合はLCDへの書き込みは行われません。
+<br></br>
