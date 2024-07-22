@@ -20,19 +20,19 @@ PIOの値が<code>HIGH</code>のとき、スイッチが押されていると判
 
 == メソッド ==
 === コンストラクタ ===
-    
-    `EH_SW object-name(PortNumber)`
-    
-    指定したポートにSWが接続されているものとして動作します。アクティブHIGH（スイッチ押下時にHIGH）
-    
-    ポート番号は必須です。PA0,PB1などのSTM32での呼び名で指定します。
-    
-    （ポート名　PA_0、PB_1など　では動きません）
-    
+
+<code>EH_SW object-name(PortNumber)</code>
+
+指定したポートにSWが接続されているものとして動作します。アクティブHIGH（スイッチ押下時にHIGH）
+
+ポート番号は必須です。PA0,PB1などのSTM32での呼び名で指定します。
+
+（ポート名　PA_0、PB_1など　では動きません）
+
 
 === スイッチの状態読み込み ===
     
-    `bool getStatus(void)`
+    <code>bool getStatus(void)</code>
     
      リアルタイムでSWの押されている状況を得る。SW_stateを返します。
     
