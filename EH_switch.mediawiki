@@ -46,16 +46,19 @@ PIOの値が<code>HIGH</code>のとき、スイッチが押されていると判
 *<code>bool EH_switch::isClicked(void)</code>
 ::通常の押しボタン操作と判定したならTrueを返します。 <code>isReleased()</code>がTrueの時に実行して、押下モードを取得するために利用します。
 :::この関数の実行で内部の値はリセットはされない。
+<br></br>
 
 *<code>bool EH_switch::isLongPressing(void)</code>
 ::長押しと判断したならならTrueを返します。<br> </br>スイッチが押されている途中でも長押しと判断されればTrueになるので、リアルタイムに長押しされているかどうかを判別できます。 <code>isReleased()</code>がTrueの時に実行して、押下モードを取得するために利用します。
 :::この関数の実行で内部の値はリセットはされない。
+<br></br>
 
 * <code>bool EH_switch::isDoubleClick()</code>　未実装
 
 === 状態リセット ===
 *<code>void EH_switch::clearStatus()</code>
 :: (非同期処理)　内部ステータスを全てクリア<br> </br>スイッチの読み取り処理が終わったら'''必ず'''実行すること
+<br></br>
 
 === 時間計測 ===
 *<code>void EH_switch::clk_in(void)</code>
