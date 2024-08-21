@@ -76,9 +76,7 @@
 ::計測用のデバイスを初期化し、内部パラメタを設定します。<br /> 
 ::戻り値：初期化時のデバイスのエラー
 :::正常起動:0
-:::エラー時（各ビットとも1の時エラー）<br />bit0 : current_adj_dac 
-<br />bit1 : v_mon_dac
-<br />bit2 : pio<br />bit3 : meas_adc エラーを検出できないので常に0
+:::エラー時（各ビットとも1の時エラー）<br />bit0 : current_adj_dac<br />bit1 : v_mon_dac<br />bit2 : pio<br />bit3 : meas_adc エラーを検出できないので常に0
 <br></br>
 
 === 設定 ===
