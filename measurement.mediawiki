@@ -81,7 +81,7 @@
 
 === 設定 ===
 *<code>void Measurement::clk_in(void)</code>   
-::時間経過を計測するため、タイマー割り込みを用いてこのメソッドを10ms間隔で呼び出してください。<br />このメソッドの定期実行を行わないと、うまく動作しません。
+::時間経過を計測するため、タイマー割り込みを用いてこのメソッドを10ms間隔で呼び出してください。<br />このメソッドの定期実行を行わないとうまく動作しません。
 <br></br>
 
 *<code>void Measurement::setMode(Measurement::E_Modes mode)</code>   
@@ -91,7 +91,8 @@
         TIMER,
         CONTINUOUS
     };
-::manual: 手動で一度計測するモード<br />TIMER: 一定時間間隔で計測するモード<br />CONTINUOUS: 連続計測
+::MANUAL: 手動で一度計測するモード<br />TIMER: 一定時間間隔で計測するモード<br />CONTINUOUS: 連続計測
+
 
 *<code>void Measurement::setCommand(Measurement::E_Command command)</code>   
 ::測定コマンドを設定します。コマンドは列挙型で定義されていて以下のようになります
@@ -100,6 +101,7 @@
         START,      //  測定開始
         STOP        //  測定停止
     };
+:: IDLE: 何もしません<br />START: 設定されたモードで測定を開始します<br />STOP: 測定を停止します(CONTINUOUSモード時に有効) 
 
 === 測定 ===
 *<code>bool EH_switch::getStatus(void)</code>   
