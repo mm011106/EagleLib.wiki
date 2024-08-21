@@ -77,8 +77,8 @@
 :::エラー時（各ビットとも1の時エラー）
 ::::bit0 : current_adj_dac 
 ::::bit1 : v_mon_dac
-::::bit2 : pio
-::::bit3 : meas_adc エラーを検出できないので常に0
+::::bit2 : pio<br />
+bit3 : meas_adc エラーを検出できないので常に0
 <br></br>
 
 === 設定 ===
