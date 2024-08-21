@@ -28,6 +28,8 @@
 このクラスのインスタンスには測定のためのパラメタ（センサ長やDAC,ADCのキャリブレーション値など）が必要です。
 メソッドを実行する前にパラメータが正常であることを確認してください。
 
+計測時間を管理するために.clk()で時間経過の概念を導入しています。<br /> タイマ割り込みを利用して10msごとに.clk()を実行するようにしてください。
+
 測定上重要なデバイスがI2Cバスに接続されています。そのため、外部のインスタンスからI2Cバスを占有された場合、このインスタンスの動作が不安定になる場合があります。これを回避するため、バスの占有要求を知らせるフラグを用意しています。<br></br>他のインスタンスでI2Cバスを利用している場合、測定を最優先するためにこのフラグ(Measurement::shouldVacateI2Cbus(void))を確認し、適宜バスの使用を停止するようにコーディングしてください。
 
 使用するデバイスのI2Cアドレスはハードコーディングされています(measUnitParameters.h)。
@@ -80,10 +82,26 @@
 <br></br>
 
 === 設定 ===
-*<code>bool EH_switch::getStatus(void)</code>   
-::リアルタイムでSWの押されている状況を得ます。
-:::False :スイッチが押されていない / True :スイッチが（今）押されている
+*<code>void Measurement::clk_in(void)</code>   
+::時間経過を計測するため、タイマー割り込みを用いてこのメソッドを10ms間隔で呼び出してください。<br />このメソッドの定期実行を行わないと、うまく動作しません。
 <br></br>
+
+*<code>void Measurement::setMode(Measurement::E_Modes mode)</code>   
+::測定モードを設定します。コマンドは列挙型で定義されていて以下のようになります
+    enum class Measurement::E_Modes{
+        MANUAL = 0,
+        TIMER,
+        CONTINUOUS
+    };
+::manual: 手動で一度計測するモード<br />TIMER: 一定時間間隔で計測するモード<br />CONTINUOUS: 連続計測
+
+*<code>void Measurement::setCommand(Measurement::E_Command command)</code>   
+::測定コマンドを設定します。コマンドは列挙型で定義されていて以下のようになります
+    enum class Measurement::E_Command : uint8_t{
+        IDLE = 0,   // 何もしない、現状のまま
+        START,      //  測定開始
+        STOP        //  測定停止
+    };
 
 === 測定 ===
 *<code>bool EH_switch::getStatus(void)</code>   
