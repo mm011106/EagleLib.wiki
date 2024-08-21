@@ -9,8 +9,33 @@
 
 == メソッド ==
 === コンストラクタ ===
-<code>EH_SW <EH_switch>(PortNumber)</code>
-:指定したポートにSWが接続されているものとして動作します。ハードウエアの設計にてアクティブHIGH（スイッチ押下時にHIGH）としてください。<br></br>ポート番号は必須です。PA0,PB1などのSTM32での呼び名で指定します。
+<code>Measurement <measurement>(const Measurement::MesasUintParameters* const ptr)</code>
+:測定のためのパラメタ表(MesasUintParameters)を渡してオブジェクトを作成します。作成されたオブジェクトはこのパラメータをもとに測定を行います。<br></br>
+パラメタ表は以下のように定義されています。
+    struct Measurement::MesasUintParameters{
+        //  センサ長 [inch]
+        uint8_t sensor_length;
+        //  タイマ設定  [s]
+        uint16_t timer_period;
+        //  スケーリング
+        //      100%表示をセンサ長の何%に設定するか [0.1%]
+        uint16_t scale_100 = 1000;
+        //      0%表示をセンサ長の何%に設定するか [0.1%]
+        uint16_t scale_0 = 0;
+        //  計測ユニットの校正値
+        //      ADコンバータのエラー補正系数    電圧計測
+        float_t adc_err_comp_diff_0_1;
+        //      ADコンバータのエラー補正系数    電流計測
+        float_t adc_err_comp_diff_2_3;
+        //      ADコンバータのオフセット補正    電圧計測
+        int16_t adc_OFS_comp_diff_0_1;
+        //      ADコンバータのオフセット補正    電流計測
+        int16_t adc_OFS_comp_diff_2_3;
+        //      電流源設定値    [0.1mA] 
+        uint16_t current_set_default;
+        //      アナログモニタ出力DAのオフセット（0.1V出力時の誤差）  [LSB] 
+        uint16_t vmon_da_offset;
+    };
 <br></br>
 
 === 初期化 ===
