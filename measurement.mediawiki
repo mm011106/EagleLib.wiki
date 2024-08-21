@@ -70,9 +70,15 @@
 <br></br>
 
 === 初期化 ===
-*<code>bool EH_switch::getStatus(void)</code>   
-::リアルタイムでSWの押されている状況を得ます。
-:::False :スイッチが押されていない / True :スイッチが（今）押されている
+*<code>uint16_t Measurement::init(void)</code>   
+::計測用のデバイスを初期化し、内部パラメタを設定します。<br /> 
+::戻り値：初期化時のデバイスのエラー
+:::正常起動:0
+:::エラー時（各ビットとも1の時エラー）
+::::bit0 : current_adj_dac 
+::::bit1 : v_mon_dac
+::::bit2 : pio
+::::bit3 : meas_adc エラーを検出できないので常に0
 <br></br>
 
 === 設定 ===
