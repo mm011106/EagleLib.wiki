@@ -10,8 +10,7 @@
 == メソッド ==
 === コンストラクタ ===
 <code>Measurement <measurement>(const Measurement::MesasUintParameters* const ptr)</code>
-:測定のためのパラメタ表(MesasUintParameters)を渡してオブジェクトを作成します。作成されたオブジェクトはこのパラメータをもとに測定を行います。<br></br>
-:パラメタ表は以下のように定義されています。
+:測定のためのパラメタ表(MesasUintParameters)を渡してオブジェクトを作成します。作成されたオブジェクトはこのパラメータをもとに測定を行います。<br></br>パラメタ表は以下のように定義されています。
     struct Measurement::MesasUintParameters{
         //  センサ長 [inch]
         uint8_t sensor_length;
