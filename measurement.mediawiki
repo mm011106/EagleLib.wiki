@@ -35,7 +35,9 @@
 熱伝搬時間経過後に再度計測しそれを最終計測値として保持します。 <br />
 熱伝搬時間はセンサ長に応じて決定されていて、 <code>single_meas_period</code> に0.1秒単位で保存されています。この設定は <code>Measurement::init()</code> で実行されています。 <br />
 
-
+=== 連続計測 ===
+連続計測では、1秒ごとに1回計測を行います。センサ内の熱伝搬時間に関係なくとにかく毎秒計測し結果を保持します。 <br />
+適宜、 <code>isResultReady()</code>を用いて最新データの確認をしてから、 <code>getResult()</code>で計測結果を読み出してください。
 
 = 注意事項 =
 
@@ -44,7 +46,7 @@
 
 計測時間を管理するために <code>.clk()</code> で時間経過の概念を導入しています。<br /> タイマ割り込みを利用して10msごとに <code>.clk()</code> を実行するようにしてください。
 
-測定の開始はmain()で管理する必要があります。具体的には、 bool <code>Measurement::shouldMeasure(void)</code> を確認して、Trueであれば <code>void Measurement::executeMeasurement(void)</code> を実行するという手順になります。 
+測定の開始は <code>main()</code> で管理する必要があります。具体的には、 <code>bool Measurement::shouldMeasure(void)</code> を確認して、Trueであれば <code>void Measurement::executeMeasurement(void)</code> を実行するという手順になります。 
 
 測定上重要なデバイスがI2Cバスに接続されています。そのため、外部のインスタンスからI2Cバスを占有された場合、このインスタンスの動作が不安定になる場合があります。これを回避するため、バスの占有要求を知らせるフラグを用意しています。<br></br>他のインスタンスでI2Cバスを利用している場合、測定を最優先するためにこのフラグ( <code>Measurement::shouldVacateI2Cbus(void)</code> )を確認し、適宜バスの使用を停止するようにコーディングしてください。
 
@@ -136,17 +138,17 @@
 ::外部から測定実行の指示を受け取ります。<br />このメソッドが実行されると測定が開始されます。
 <br></br>
 
-*<code>bool isSensorError(void)</code>
+*<code>bool Measurement::isSensorError(void)</code>
 ::センサに不具合があったかどうかを読み出します。
 :::True :不具合があり測定できていない／ False :正常終了
 <br />
 
-*<code>bool isResultReady(void)</code>
-::測定結果が取り出し可能かどうか
+*<code>bool Measurement::isResultReady(void)</code>
+::測定結果が取り出し可能かどうかを確認する。 <br /> 読み出すと内部のフラグがクリアされます。
 :::True :測定結果が準備できている　／ False :準備できていない
 <br />
 
-*<code>uint16_t getResult(void)</code>
+*<code>uint16_t Measurement::getResult(void)</code>
 ::測定結果を読み出す。
 ::測定結果はいつでも読み出しが可能ですが、isResultReady()がTrueの時に読み出せば最新の結果が保証されます。
 ::読み値：0.1%単位
