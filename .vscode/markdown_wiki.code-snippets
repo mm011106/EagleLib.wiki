@@ -23,6 +23,12 @@
 	"::$2",
 	"<br />"
 	]
-}
+},
+
+"line-break":{
+	"prefix": "break",
+	"body": "<br />"
+
+},
 
 }
