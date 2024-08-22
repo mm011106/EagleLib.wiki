@@ -44,9 +44,9 @@
 このクラスのインスタンスには測定のためのパラメタ（センサ長やDAC,ADCのキャリブレーション値など）が必要です。
 このクラスのメソッドを実行する前にパラメータが正常であることを確認してください。
 
-計測時間を管理するために <code>.clk()</code> で時間経過の概念を導入しています。<br /> タイマ割り込みを利用して10msごとに <code>.clk()</code> を実行するようにしてください。
+計測時間を管理するために <code>clk_in()</code> で時間経過の概念を導入しています。<br /> タイマ割り込みを利用して10msごとに <code>clk_in()</code> を実行するようにしてください。
 
-測定の開始は <code>main()</code> で管理する必要があります。具体的には、 <code>bool Measurement::shouldMeasure(void)</code> を確認して、Trueであれば <code>void Measurement::executeMeasurement(void)</code> を実行するという手順になります。 
+測定の開始は <code>main()</code> で管理する必要があります。具体的には、 <code>Measurement::shouldMeasure()</code> を確認して、Trueであれば <code>Measurement::executeMeasurement()</code> を実行するという手順になります。 
 
 測定上重要なデバイスがI2Cバスに接続されています。そのため、外部のインスタンスからI2Cバスを占有された場合、このインスタンスの動作が不安定になる場合があります。これを回避するため、バスの占有要求を知らせるフラグを用意しています。<br></br>他のインスタンスでI2Cバスを利用している場合、測定を最優先するためにこのフラグ( <code>Measurement::shouldVacateI2Cbus(void)</code> )を確認し、適宜バスの使用を停止するようにコーディングしてください。
 
@@ -155,18 +155,24 @@
 <br />
 
 == ステートマシンとのインターフェイス ==
-*<code>bool EH_switch::getStatus(void)</code>   
-::リアルタイムでSWの押されている状況を得ます。
-:::False :スイッチが押されていない / True :スイッチが（今）押されている
+*<code> bool Measurement::haveFinishedMeasurement(void)</code>   
+::測定が完了したことを通知します。 <br /> 読み出すと内部のフラグがクリアされます。
+:::True :測定完了 / False :動作中/休止中
 <br></br>
 
+*<code>bool Measurement::haveFailedMesasurement(void)</code>(綴が間違ってます)
+::測定が異常終了したことを通知します。 <br /> 読み出すと内部のフラグがクリアされます。
+:::True :異常終了 / False :正常
+
+
 == I2Cバス制御 ==
-*<code>void EH_switch::clearStatus()</code>
-:: (非同期処理)　内部ステータスを全てクリア<br> </br>スイッチの読み取り処理が終わったら'''必ず'''実行すること
+*<code>bool Measurement::shouldVacateI2Cbus(void)</code>
+:: 外部に対してI2Cバスの解放を要求するフラグ。 <br /> 外部の関数でI2Cバスを利用している場合、随時このフラグを確認してバスの使用を止めるようにコーディングしてください。
+:::True :バスの解放を要求します / False :ご自由にお使いください
 <br></br>
 
 == モニタ電圧出力 ==
-*<code>void EH_switch::clk_in(void)</code>
-:: クロックに同期した作業を行います。具体的にはスイッチが押されていれば内部カウンタをインクリメントして、時間経過を測ります。この測定結果は長押しかどうかの判定に使われます。
-::  100Hz周期で呼び出すように設定してください。
+*<code>void Measurement::setVmon(const uint16_t& vout)</code>（引数の名前がvoutは実態と合わない）
+:: 電圧モニタ用のDACに出力電圧を設定します。引数は液面レベル0.1%単位です。100.0以上の値は100.0として出力されます。 <br /> 引数が100.0の時1.1Vが出力される設計になっており、0.1Vは液面計の死活モニタ用のオフセット電圧です。モニタ電圧が0Vの時は、液面計が動作していない、もしくは、正常に計測できていないかのどちらかになります。
+
 <br></br>
