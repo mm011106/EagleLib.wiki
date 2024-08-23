@@ -19,8 +19,9 @@
 "func_difinition": {
 	"prefix": "f_def",
 	"body": [
-	"*<code>$1</code>",
-	"::$2",
+	"=== $1 ===",
+	":<code>$2</code>",
+	"::$3",
 	"<br />"
 	]
 },

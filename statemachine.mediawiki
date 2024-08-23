@@ -1,1 +1,63 @@
-= =
+= 概要 =
+測定モードを管理するステートマシンです。 <br /> 操作スイッチとタイマからの信号で測定モードと測定の開始・終了を制御するように設計されています。
+
+= 動作 =
+ステートマシンのステートは、タイマー計測、手動計測、連続計測の3つがあり、外部要因（スイッチ操作、タイマのタイムアップ）と計測の完了（もしくは異常終了）によって状態を遷移するようになっています。
+
+（状態遷移図が欲しい）
+
+= 注意事項 =
+
+
+= メソッド =
+
+== インスタンスに対する処理 ==
+=== setTransitSignal() ===
+: <code>bool Statemachine::setTransitSignal(const E_Transit signal);</code>
+:: ステートマシンに状態遷移のトリガ信号を与えます。信号は列挙型で定義したもので以下のようになります。<br></br>状態遷移に応じて、計測のためのコマンドとモード（ステータス）が設定され、読み出すことが可能になります。
+
+        enum class E_Transit : uint8_t{
+            IDLE = 0,
+            CLICK,  //  操作スイッチ  クリック
+            LONG,   //  操作スイッチ  長押し
+            TIMEUP, //  タイマ計測
+            MEASCPL, //  計測ユニットからの測定完了信号（一回計測で計測が完了）
+            MEASERR //  計測ユニットからの計測エラー信号
+        };
+
+: 戻り値 
+:: True:与えられたトリガ信号で遷移が行われた / False:状態は変わらなかった
+<br></br>
+
+
+=== hasStatusUpdated() ===
+: <code>bool Statemachine::hasStatusUpdated(void)</code>
+:: ステートマシンの状態が遷移したかどうかを確認します。 <br /> このメソッドを実行すると内部フラグがクリアされます。
+
+: 戻り値 
+:: True:状態が遷移した / False:状態は変わらなかった
+<br></br>
+
+=== getMeasCommand() ===
+: <code>bool Statemachine::getMeasCommand(void)</code>
+:: 現在のステートマシンの状態に応じた計測ユニットへのコマンドを返します。（START or STOP)
+
+: 戻り値 
+:: E_MeasCommand
+<br></br>
+
+=== getStatus() ===
+*<code>tatemachine::E_Status Statemachine::getStatus(void)</code>
+:: 現在のステートマシンの状態に応じた計測ユニットへのステータス（モード）指定を返します。（           TIMER, MANUAL, CONT)
+
+: 戻り値 
+:: E_Status
+<br></br>
+
+=== getStatusChar() ===
+:<code>char Statemachine::getStatusChar(void)</code>
+::現在のステートマシンの状態に応じた表示用の1文字を返します。
+
+: 戻り値 
+:: TIMER = "T", MANUAL="M", CONT="C"
+<br />
