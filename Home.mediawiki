@@ -19,7 +19,7 @@
 * '''[[measUintParameters.h]]'''
 ::計測ユニット回路の設計パラメタをmeasurementクラスに反映させるためのパラメタ一覧です。measurementでincludeします。
 
-* '''ParameterStorage'''
+* '''[[ParameterStorage]]'''
 ::計測ユニット回路のキャリブレーションデータ、製造番号、液面計の設定を記憶しておく不揮発メモリを管理し、同パラメタ類の読み書きを行います
 
 * '''statemachine'''
