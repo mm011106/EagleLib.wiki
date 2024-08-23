@@ -62,7 +62,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: 使える(占有されていない)ならTrueを返し、使用中ならFalseです
 <br></br>
 
-^===  isReady() ===
+===  isReady() ===
 : <code>bool EhLcd::isReady(void);</code>
 :: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。<br></br>LCDへの書き込み動作中にインスタンスに他の仕事をさせると表示がおかしくなる可能性があるので、確実性を得るために状態を確認するようにしてください。
 : 戻り値 
@@ -146,7 +146,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: True 表示します  ／  False 非表示にします
 <br></br>
 
-===  setText()  === 　　　　'''非推奨'''
+===  setText() (非推奨) ===
 : <code>void EhLcd::setText(const EDisplayItemName item, const String& Value);</code>
 :: 指定された表示内容に指定したテキストを直接書き込みます<br></br>このメソッドの使用はできるだけ避けてください
 : 引数 1 :  EDisplayItemName item
