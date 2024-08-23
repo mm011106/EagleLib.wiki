@@ -6,12 +6,6 @@ I2Cバス経由で 16bitDAC DAC80501をドライブします。
 * 出力設定（電圧値による）(setVoltage())
 * 出力設定（バイナリ値による）(setVoltage())
 
-インスタンスを作成するには <br />
-
-   newDACinstance = new DAC80501;
-
-としてください。
-
 DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 データシート]を参照してください。
 
 = メソッド =
