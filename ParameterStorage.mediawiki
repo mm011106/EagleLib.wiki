@@ -27,7 +27,7 @@ FRAMを用いて、装置のパラメタを保管管理するためのクラス�
 : 1: <code>bool ParameterStorage::store(const E_ParameterCategories parameter_name, const T& parameter);</code>
 : 2: <code>bool ParameterStorage::store(const E_ParameterCategories parameter_name, const char* parameter, size_t len);</code>
 
-:: 保存するパラメタの種類とデータを引数として呼び出すことで、データをFRAMに書き込みます。 <br /> 文字列の場合は文字列長を指定する必要があるため、文字列長を渡す必要があります。
+:: 保存するパラメタの種類とデータを引数として呼び出すことで、データをFRAMに書き込みます。 <br /> 文字列の場合は文字列長を指定する必要があります。
 : 戻り値 
 :: True:正常終了  / False:異常終了
 <br></br>
@@ -36,6 +36,7 @@ FRAMを用いて、装置のパラメタを保管管理するためのクラス�
 === read() ===
 : 1: <code>bool ParameterStorage::read(const E_ParameterCategories parameter_name, T& parameter);</code>
 : 2: <code>bool ParameterStorage::read(const E_ParameterCategories parameter_name, char* parameter);</code>
+
 :: 読み出したいパラメタの種類とデータを受け取る変数を引数として呼び出すことで、データをFRAMに書き込みます。
 : 戻り値 
 :: True:正常終了  / False:異常終了
