@@ -7,13 +7,14 @@
 （状態遷移図が欲しい）
 
 = 注意事項 =
-
+特にありません。
 
 = メソッド =
 
-== インスタンスに対する処理 ==
+== ステートマシンの操作 ==
 === setTransitSignal() ===
 : <code>bool Statemachine::setTransitSignal(const E_Transit signal);</code>
+
 :: ステートマシンに状態遷移のトリガ信号を与えます。信号は列挙型で定義したもので以下のようになります。<br></br>状態遷移に応じて、計測のためのコマンドとモード（ステータス）が設定され、読み出すことが可能になります。
 
         enum class E_Transit : uint8_t{
@@ -32,14 +33,17 @@
 
 === hasStatusUpdated() ===
 : <code>bool Statemachine::hasStatusUpdated(void)</code>
+
 :: ステートマシンの状態が遷移したかどうかを確認します。 <br /> このメソッドを実行すると内部フラグがクリアされます。
 
 : 戻り値 
 :: True:状態が遷移した / False:状態は変わらなかった
 <br></br>
 
+== 計測ユニットへの信号 ==
 === getMeasCommand() ===
 : <code>bool Statemachine::getMeasCommand(void)</code>
+
 :: 現在のステートマシンの状態に応じた計測ユニットへのコマンドを返します。（START or STOP)
 
 : 戻り値 
@@ -54,8 +58,11 @@
 :: E_Status
 <br></br>
 
+
+== 表示のための情報 ==
 === getStatusChar() ===
 :<code>char Statemachine::getStatusChar(void)</code>
+
 ::現在のステートマシンの状態に応じた表示用の1文字を返します。
 
 : 戻り値 
