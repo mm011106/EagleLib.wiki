@@ -1,4 +1,4 @@
-== 概要 ==
+= 概要 =
 I2Cバス経由で 16bitDAC DAC80501をドライブします。
 このドライバでは以下のことが可能です。
 * DACと通信の開始(begin())
@@ -8,8 +8,8 @@ I2Cバス経由で 16bitDAC DAC80501をドライブします。
 
 DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 データシート]を参照してください。
 
-== メソッド ==
-; begin()
+= メソッド =
+=== begin() ===
 : <code>bool DAC80501::begin(uint8_t i2c_address, TwoWire *wire)</code>
 ::指定されたI2Cバス上にある指定されたアドレスのDACデバイスのインスタンスが作成されます。
 : 引数 1 :  i2c_address
@@ -21,7 +21,7 @@ DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 デ�
 
 <br></br>
 
-; init()
+=== init() ===
 : <code>bool DAC80501::init(void)</code>
 :: DAC内部のレジスタにアクセスし初期化を行います。ここでは下記のように初期化されます。<br></br>必要に応じて再設定を行ってください。
 
@@ -34,7 +34,7 @@ DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 デ�
 :: 内部Vrefの動作のためには規定の電源電圧が必要です。電源電圧が規定より低い場合Vrefが動作せず初期化が失敗する場合があります。
 <br></br>
 
-; setVoltage()
+=== setVoltage() ===
 : 書式１ <code>bool DAC80501::setVoltage(const uint16_t output, const uint32_t i2c_frequency)</code>
 : 書式２ <code>bool DAC80501::setVoltage(const float output, const uint32_t i2c_frequency)</code>
 ::DACの出力電圧を設定します。
