@@ -1,10 +1,10 @@
-== 概要 ==
+= 概要 =
 I2Cバス経由で Seeed製 Grove-16x2LCD をドライブします。
 Grove-16x2のドライバ<code>rgb_lcd</code>の派生クラスです。<br></br>
 液面計用に設計されたドライバで、内部に表示内容のバッファを保持しており表示内容の更新と実際のLCDへの書き込みを別々に行うように設計されています。<br></br>
 表示内容によりLCD上への書き込み頻度が異なるため、LCDへの書き込み作業は分散して行うようになっています。これによりLCD表示更新時のI2Cバスの長時間の占有を避けています。
 
-== 動作 ==
+= 動作 =
 このドライバでは表示内容のバッファリングをおこなっており、ユーザはセッタメソッドを用いてバッファに値を書き込みます。その後、内部処理で適切に時間分割されて実際のLCD書き込み動作（表示更新）が行われます。
 
 LCDへの書き込み動作を時間分散させるため、100Hzのクロック信号を入力してそのタイミングにより時分割で表示処理を行います。
@@ -20,7 +20,7 @@ clk_in()内部では100Hzの周期(10ms)を１つのスレッドとし、10ス�
 
 LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Series/ メーカwebページ]を参照してください。
 
-== 表示内容 ==
+= 表示内容 =
 実際のLCD上での表示は以下のようになります。
  | T : x x / X X   E : _ _ _ _ : F |
  |   y y i n c h       9 9 9 . 9 % |
@@ -39,44 +39,44 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 <br></br>
 
 
-== メソッド ==
+= メソッド =
 
-=== インスタンスに対する処理 ===
-; acquire()
+== インスタンスに対する処理 ==
+=== acquire() ===
 : <code>bool EhLcd::acquire(void);</code>
 :: eh_LCDインスタンスを占有するための処理を行います。
 : 戻り値 
 :: 占有できればTrueを返し、失敗すればFalseです
 <br></br>
 
-; free()
+=== free() ===
 : <code>void EhLcd::free(void);</code>
 :: 占有したeh_LCDインスタンスを解放する処理を行います。
 :: 解放は即座に行われず、一定の時間を過ぎた後に実行されます。
 <br></br>
 
-; isAvailable()
+=== isAvailable() ===
 : <code>bool EhLcd::isAvailable(void);</code>
 :: eh_LCDインスタンスが占有されているかどうかを返します。
 : 戻り値 
 :: 使える(占有されていない)ならTrueを返し、使用中ならFalseです
 <br></br>
 
-; isReady()
+^===  isReady() ===
 : <code>bool EhLcd::isReady(void);</code>
 :: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。<br></br>LCDへの書き込み動作中にインスタンスに他の仕事をさせると表示がおかしくなる可能性があるので、確実性を得るために状態を確認するようにしてください。
 : 戻り値 
 :: 処理を受け入れ可能ならTrueを返し、作業中ならFalseです
 <br></br>
 
-; init()
+===  init() ===
 : <code>bool EhLcd::init(void)</code>
 :: LCDを初期化し、バーグラフ表示に必要なキャラクタ表示RAMにデータを書き込みます
 : 戻り値 
 :: 常にTrue
 <br></br>
 
-; clk_in()
+===  clk_in() ===
 : <code>void EhLcd::clk_in(void);</code>
 :: クロックに同期した作業を行います。具体的には以下の作業です。
 :* CLKをカウントして１フレーム10スレッドと分割し、それぞれのスレッドに番号を付けます
@@ -86,7 +86,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: 表示データが更新されていない場合はLCDへの書き込みは行われません。
 <br></br>
 
-; activateDisplay()
+===  activateDisplay() ===
 : <code>void EhLcd::activateDisplay(const bool active);</code>
 :: ディスプレイの表示処理をアサート・ネゲートします
 :: 内部での表示処理を実行するかどうかを指定します。ネゲートした場合、表示処理が行われずI2Cバスも利用されません。
@@ -94,7 +94,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: True 表示処理が実行されます  ／  False 表示処理は実行されません
 <br></br>
 
-; setVacateI2Cbus()
+===  setVacateI2Cbus() ===
 : <code>void EhLcd::setVacateI2Cbus(const bool flag);</code>
 :: I2Cバスを明け渡します。
 :: I2Cバスを利用している時間が長いLCD表示処理を行わないことでI2Cバスを擬似的に解放します。
@@ -102,9 +102,9 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: True I2Cバスを明け渡します  ／  False I2Cバスを利用します
 <br></br>
 
-=== システム起動時の表示処理 ===
+== システム起動時の表示処理 ==
 
-; showSplash()
+===  showSplash() ===
 : <code>void EhLcd::showSplash(const char *message);</code>
 :: 起動時の「スプラッシュスクリーン」を表示します。約2秒間表示されます。
 :: この処理はclk_in()メソッドの管理外です。
@@ -112,7 +112,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: ここで渡した文字列がスプラッシュスクリーンの２行目に左詰で表示されます。最大長さは16文字です。
 <br></br>
 
-; showHardwareError()
+===  showHardwareError() ===
 : <code>void EhLcd::showHardwareError(const uint8_t error_code);</code>
 :: 起動時のハードウエアチェックの結果エラーがあった場合にエラーを表示します。
 :: この処理はclk_in()メソッドの管理外です。
@@ -120,15 +120,15 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: ここで渡したエラーコードをそのまま表示します
 <br></br>
 
-; writeFrame()
+===  writeFrame() ===
 : <code>void EhLcd::writeFrame(void);</code>
 :: 表示の固定部分を書き込みます。起動後最初に１回実行します。
 :: この処理はclk_in()メソッドの管理外です。
 <br></br>
 
-=== 表示内容のプロパティ変更 ===
+== 表示内容のプロパティ変更 ==
 
-; setBlink()
+===  setBlink() ===
 : <code>void EhLcd::setBlink(const EDisplayItemName item, const bool mode);</code>
 :: 指定された表示内容を「ブリンクモード」に設定します
 : 引数 1 :  EDisplayItemName item
@@ -137,7 +137,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: True ブリンク（点滅）に指定  ／  False 固定表示
 <br></br>
 
-; setVisible()
+===  setVisible() ===
 : <code>void EhLcd::setVisible(const EDisplayItemName item, const bool visible);</code>
 :: 指定された表示内容を表示・非表示に設定します
 : 引数 1 :  EDisplayItemName item
@@ -146,7 +146,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: True 表示します  ／  False 非表示にします
 <br></br>
 
-; setText() 　　　　'''非推奨'''
+===  setText()  === 　　　　'''非推奨'''
 : <code>void EhLcd::setText(const EDisplayItemName item, const String& Value);</code>
 :: 指定された表示内容に指定したテキストを直接書き込みます<br></br>このメソッドの使用はできるだけ避けてください
 : 引数 1 :  EDisplayItemName item
@@ -155,44 +155,44 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 :: 表示内容
 <br></br>
 
-=== 表示内容の設定 ===
+== 表示内容の設定 ==
 
-; setLevel()
+===  setLevel() ===
 : <code>void EhLcd::setLevel(const uint16_t value);</code>
 :: 液面表示（数値表示）の値を更新します
 : 引数 :  value
 :: 値を0.1％単位で指定します  例：10.5% -> value=105
 <br></br>
 
-; setBargraph()
+===  setBargraph() ===
 : <code>void EhLcd::setBargraph(const uint16_t value);</code>
 :: 液面表示（バーグラフ）の値を更新します
 : 引数 :  value
 :: 値を0.1％単位で指定します  例：10.5% -> value=105
 <br></br>
 
-; setSensorlength()
+===  setSensorlength() ===
 : <code>void EhLcd::setSensorlength(const uint8_t value);</code>
 :: センサ長表示の値を更新します
 : 引数 :  value
 :: 値をインチ単位で指定します 
 <br></br>
 
-; setTimerperiod()
+===  setTimerperiod() ===
 : <code>void EhLcd::setTimerperiod(const uint8_t value);</code>
 :: タイマ周期表示の値を更新します
 : 引数 :  value
 :: 値を分単位で設定します
 <br></br>
 
-; setTimerRemain()
+===  setTimerRemain() ===
 : <code>void EhLcd::setTimerRemain(const uint8_t value);</code>
 :: タイマの残り時間の値を更新します
 : 引数 :  value
 :: 値を分単位で設定します
 <br></br>
 
-; setMeasMode()
+===  setMeasMode() ===
 : <code>void EhLcd::setMeasMode(const EModes meas_mode);</code>
 :: 計測モード表示を更新します
 : 引数 :  meas_mode
@@ -200,7 +200,7 @@ LCDの機能・性能の詳細は[https://wiki.seeedstudio.com/Grove-16x2_LCD_Se
 <br></br>
 
 
-; setError()
+===  setError() ===
 : <code>void EhLcd::setError(const bool error);</code>
 :: 計測中のセンサエラー表示を行います
 : 引数 :  error
