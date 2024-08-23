@@ -90,7 +90,7 @@
 <br></br>
 
 == 初期化 ==
-; init()
+=== init() ===
 *<code>uint16_t Measurement::init(void)</code>   
 ::計測用のデバイスを初期化し、内部パラメタを設定します。<br /> 
 ::戻り値：初期化時のデバイスのエラー
@@ -99,12 +99,12 @@
 <br></br>
 
 == 設定 ==
-; clk_in()
+=== clk_in() ===
 *<code>void Measurement::clk_in(void)</code>   
 ::時間経過を計測するため、タイマー割り込みを用いてこのメソッドを10ms間隔で呼び出してください。<br />このメソッドの定期実行を行わないとうまく動作しません。
 <br></br>
 
-; setMode()
+=== setMode() ===
 *<code>void Measurement::setMode(Measurement::E_Modes mode)</code>   
 ::測定モードを設定します。コマンドは列挙型で定義されていて以下のようになります
     enum class Measurement::E_Modes{
@@ -115,12 +115,12 @@
 ::MANUAL: 手動で1回計測するモード<br />TIMER: 一定時間間隔で1回計測を繰り返すモード<br />CONTINUOUS: 連続計測
 <br></br>
 
-; getMode()
+=== getMode() ===
 *<code>Measurement::E_Modes Measurement::getMode(void)</code>   
 ::現在設定されているモードを返します
 <br></br>
 
-; setCommand()
+=== setCommand() ===
 *<code>void Measurement::setCommand(Measurement::E_Command command)</code>   
 ::測定コマンドを設定します。コマンドは列挙型で定義されていて以下のようになります
     enum class Measurement::E_Command : uint8_t{
@@ -133,56 +133,56 @@
 
 
 == 測定 ==
-; isReady()
+=== isReady() ===
 *<code>bool Measurement::isReady(void)</code>   
 ::計測が可能な状態かどうか確認します。
 :::True :測定可能　／ False :測定動作中
 <br></br>
 
-; shouldMeasure()
+=== shouldMeasure() ===
 *<code>bool Measurement::shouldMeasure(void)</code>   
 ::外部に測定を実行するトリガを入れてほしい旨要求します。
 :::True :測定を実行してほしい　／ False :対応不要
 <br></br>
 
-;executeMeasurement()
+=== executeMeasurement() ===
 *<code>void Measurement::executeMeasurement(void)</code>   
 ::外部から測定実行の指示を受け取ります。<br />このメソッドが実行されると測定が開始されます。
 <br></br>
 
-;isSensorError()
+=== isSensorError() ===
 *<code>bool Measurement::isSensorError(void)</code>
 ::センサに不具合があったかどうかを読み出します。
 :::True :不具合があり測定できていない／ False :正常終了
 <br />
 
-; isResultReady()
+=== isResultReady() ===
 *<code>bool Measurement::isResultReady(void)</code>
 ::測定結果が取り出し可能かどうかを確認する。 <br /> 読み出すと内部のフラグがクリアされます。
 :::True :測定結果が準備できている　／ False :準備できていない
 <br />
 
-;getResult()
+=== getResult() ===
 *<code>uint16_t Measurement::getResult(void)</code>
 ::測定結果を読み出す。 <br /> 測定結果はいつでも読み出しが可能ですが、isResultReady()がTrueの時に読み出せば最新の結果が保証されます。
 :::読み値：0.1%単位
 <br />
 
 == ステートマシンとのインターフェイス ==
-; haveFinishedMeasurement()
+=== haveFinishedMeasurement() ===
 *<code> bool Measurement::haveFinishedMeasurement(void)</code>   
 ::測定が完了したことを通知します。 <br /> 読み出すと内部のフラグがクリアされます。
 :::True :測定完了 / False :動作中/休止中
 <br></br>
 
-; haveFailedMesasurement()
+=== haveFailedMesasurement() ===
 *<code>bool Measurement::haveFailedMesasurement(void)</code>(綴が間違ってます)
 ::測定が異常終了したことを通知します。 <br /> 読み出すと内部のフラグがクリアされます。
 :::True :異常終了 / False :正常
 <br />
 
 == I2Cバス制御 ==
-;shouldVacateI2Cbus()
+=== shouldVacateI2Cbus() ===
 *<code>bool Measurement::shouldVacateI2Cbus(void)</code>
 :: 外部に対してI2Cバスの解放を要求するフラグ。 <br /> 外部の関数でI2Cバスを利用している場合、随時このフラグを確認してバスの使用を止めるようにコーディングしてください。
 :::True :バスの解放を要求します / False :ご自由にお使いください
@@ -191,7 +191,7 @@
 == モニタ電圧出力 ==
 モニタ電圧の設定は計測動作と連動しており、通常利用では外部から操作する必要はありません。
 
-;setVmon()
+=== setVmon() ===
 *<code>void Measurement::setVmon(const uint16_t& vout)</code>（引数の名前がvoutというのは実態と合わない）
 :: モニタ電圧用のDACに出力電圧を設定します。引数は液面レベル0.1%単位です。1000(100.0%)以上の値は1000として出力されます。 <br /> 引数が1000の時1.1Vが出力される設計になっており、0.1Vは液面計の死活モニタ用のオフセット電圧です。モニタ電圧が0Vの時は、液面計が動作していない、もしくは、正常に計測できていないかのどちらかになります。
 <br></br>
