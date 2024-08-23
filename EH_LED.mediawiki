@@ -1,48 +1,48 @@
-== 概要 ==
+= 概要 =
 GPIOに接続したLEDをドライブします。<br></br>
 液面計では操作用自照スイッチのLEDをドライブしており、点滅、点灯、消灯が設定できます。点滅設定の場合、点滅周期を設定できます。
 
-== 動作 ==
+= 動作 =
 点滅の処理を行うため100Hzのクロック信号を入力する必要があります。<br></br>
 そのためにclk_in()メソッドを100Hz周期のタイマ割り込みルーチンで呼び出すように設定してください。
 インスタンスごとに独立して点滅周期を設定できます。
 
-== 注意事項 ==
+= 注意事項 =
 インスタンス化する時にLEDをドライブするポートを指定します。具体的には<br></br>
 <code>EH_LED onBoardLED(PB3);</code>
 のようにします。<br></br>
 インスタンス一つにLED一つ・GPIOポート一つが対応しています。GPIOがHiの時にLEDが点灯するような回路にしてください。
 
-== メソッド ==
+= メソッド =
 
-=== インスタンスに対する処理 ===
-; acquire()
+== インスタンスに対する処理 ==
+=== acquire() ===
 : <code>bool EH_LED::acquire(void);</code>
 :: EH_LEDインスタンスを占有するための処理を行います。<br></br>占有処理は即座に行われず、この関数を実行した後のclk_in()で実行されます。
 : 戻り値 
 :: 占有できればTrueを返し、失敗すればFalseです
 <br></br>
 
-; free()
+=== free() ===
 : <code>void EH_LED::free(void);</code>
 :: 占有したインスタンスを解放する処理を行います。<br></br>解放は即座に行われず、この関数を実行した後のclk_in()で実行されます。
 <br></br>
 
-; isAvailable()
+=== isAvailable() ===
 : <code>bool EH_LED::isAvailable(void);</code>
 :: インスタンスが占有されているかどうかを返します。
 : 戻り値 
 :: 使える(占有されていない)ならTrueを返し、使用中ならFalseです
 <br></br>
 
-; isReady()
+=== isReady() ===
 : <code>bool EH_LED::isReady(void);</code>
 :: インスタンスが書き込み命令を受け入れ可能かどうかを調べます。
 : 戻り値 
 :: 処理を受け入れ可能ならTrueを返し、作業中ならFalseです
 <br></br>
 
-; clk_in()
+=== clk_in() ===
 : <code>void EH_LED::clk_in(void);</code>
 :: クロックに同期した作業を行います。具体的には以下の作業です。
 :* LEDの点灯・消灯を実行します
@@ -52,8 +52,8 @@ GPIOに接続したLEDをドライブします。<br></br>
 
 
 
-=== LEDの設定 ===
-; setMode()
+== LEDの設定 ==
+=== setMode() ===
 : <code>bool EH_LED::setMode(E_IllumiMode mode, uint16_t blink_period);</code>
 :: LEDの動作モードを設定します。
 : 引数 1 : mode
@@ -70,14 +70,14 @@ GPIOに接続したLEDをドライブします。<br></br>
 :: 正常に設定できれば True、blink_periodが範囲を超えていれば False
 <br></br>
 
-; turnOn()
+=== turnOn() ===
 : <code>bool EH_LED::turnOn(void);</code>
 :: LEDを点灯します。
 : 戻り値 
 :: 常にTrue
 <br></br>
 
-; turnOff()
+=== turnOff() ===
 : <code>bool EH_LED::turnOff(void);</code>
 :: LEDを消灯します。
 : 戻り値 
@@ -85,15 +85,15 @@ GPIOに接続したLEDをドライブします。<br></br>
 <br></br>
 
 
-=== LEDのステータスを得る ===
-; getStatus()
+== LEDのステータスを得る ==
+=== getStatus() ===
 : <code>uint16_t EH_LED::getStatus(void);</code>
 :: LEDの状態を読み込みます
 : 戻り値 
 :: (点灯=1｜消灯=0)*2 + (点滅=1｜連続=0)
 <br></br>
 
-; getPortNumber()
+=== getPortNumber() ===
 : <code>uint32_t EH_LED::getPortNumber(void);</code>
 :: LEDの接続されているポート番号を返します
 : 戻り値 
