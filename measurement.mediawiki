@@ -197,7 +197,6 @@
 <br></br>
 
 === setVmonFailed() ===
-; setVmonFailed()
 *<code>void Measurement::setVmonFailed(void)</code>
 ::モニタ電圧をエラー状態に設定します。 <br /> 出力電圧を0Vに設定し、正常に計測できなかった旨とモニタ電圧に出力します。
 
