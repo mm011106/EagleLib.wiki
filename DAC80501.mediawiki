@@ -6,12 +6,18 @@ I2Cバス経由で 16bitDAC DAC80501をドライブします。
 * 出力設定（電圧値による）(setVoltage())
 * 出力設定（バイナリ値による）(setVoltage())
 
+インスタンスを作成するには <br />
+
+   newDACinstance = new DAC80501;
+
+としてください。
+
 DACの機能・性能の詳細は[https://www.ti.com/product/ja-jp/DAC80501 データシート]を参照してください。
 
 = メソッド =
 === begin() ===
 : <code>bool DAC80501::begin(uint8_t i2c_address, TwoWire *wire)</code>
-::指定されたI2Cバス上にある指定されたアドレスのDACデバイスのインスタンスが作成されます。
+::指定されたI2Cバス上にある指定されたアドレスのDACデバイスを初期化します。
 : 引数 1 :  i2c_address
 :: DAC80501のアドレスを与えます。
 : 引数 2 :  *wire
