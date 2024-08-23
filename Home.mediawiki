@@ -16,7 +16,7 @@
 * '''[[measurement]]'''
 ::液面センサをドライブしてその抵抗値を計測し、その結果から液面を計算します。１回計測、連続計測に対応しています。
 
-* '''measUintParameters.h'''
+* '''[[measUintParameters.h]]'''
 ::計測ユニット回路の設計パラメタをmeasurementクラスに反映させるためのパラメタ一覧です。measurementでincludeします。
 
 * '''ParameterStorage'''
