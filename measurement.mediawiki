@@ -109,10 +109,12 @@
         TIMER,
         CONTINUOUS
     };
-::MANUAL: 手動で一度計測するモード<br />TIMER: 一定時間間隔で計測するモード<br />CONTINUOUS: 連続計測
+::MANUAL: 手動で1回計測するモード<br />TIMER: 一定時間間隔で1回計測を繰り返すモード<br />CONTINUOUS: 連続計測
+<br></br>
 
 *<code>Measurement::E_Modes Measurement::getMode(void)</code>   
 ::現在設定されているモードを返します
+<br></br>
 
 *<code>void Measurement::setCommand(Measurement::E_Command command)</code>   
 ::測定コマンドを設定します。コマンドは列挙型で定義されていて以下のようになります
@@ -122,6 +124,8 @@
         STOP        //  測定停止
     };
 :: IDLE: 何もしません<br />START: 設定されたモードで測定を開始します<br />STOP: 測定を停止します(CONTINUOUSモード時に有効) 
+<br></br>
+
 
 == 測定 ==
 *<code>bool Measurement::isReady(void)</code>   
