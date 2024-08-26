@@ -4,7 +4,7 @@
 = 動作 =
 ステートマシンのステートは、タイマー計測、手動計測、連続計測の3つがあり、外部要因（スイッチ操作、タイマのタイムアップ）と計測の完了（もしくは異常終了）によって状態を遷移するようになっています。
 
-[[https://github.com/mm011106/EagleLib/blob/develop/figure/StateTransitionDiagram.drawio.svg|alt=octocat]]
+[[https://github.com/mm011106/EagleLib/blob/develop/figure/StateTransitionDiagram.drawio.svg|alt="octocat"]]
 
 = 注意事項 =
 特にありません。
