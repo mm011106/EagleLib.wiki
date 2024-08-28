@@ -1,1 +1,47 @@
-= TEST =
+= 概要 =
+一定時間間隔で測定を繰り返し実行するためのタイマです。 <br /> 0~90分単位の時間設定が可能で、0に設定した場合はタイマの動作は休止します。
+
+= 動作 =
+<code>clk_in()</code>により時間のカウントを行います。10ms周期で呼び出すように設定してください。
+設定された時間が経過すると <code>hasOverflow()</code>が有効になるのでこれをもって、測定のトリガをかけます。 <br />
+時間表示更新用に、タイマの残り時間が1分減った時に優子になるフラグ <code>hasLapsedOneMinutes()</code>が用意されています。 <br />
+タイマの周期設定は初期化時のみに実行され、それ以降は変更できません。
+
+= 注意事項 =
+特にありません。
+
+= メソッド =
+
+== タイマの初期化 ==
+:<code>bool TimeSwitch::init(const uint16_t period)</code>
+:: このインスタンスを初期化します。引数としてタイマの設定時間を「分単位」で入力します。<br /> 戻り値は常にTrueです。 
+<br />
+
+== タイマの動作 ==
+=== クロックの入力 ===
+:<code>void TimeSwitch::clk_in(void)</code>
+:: タイマのカウントを行うためのクロックを入力します。10ms周期で呼び出すようにしてください。
+<br />
+
+=== 残り時間を得る ===
+:<code>uint16_t TimeSwitch::getRemainingTime(void)</code>
+:: タイマの残り時間を分単位で返します。
+<br />
+
+== フラグ ==
+=== タイマの完了 ===
+:<code>bool TimeSwitch::hasOverflow(void)</code>
+:: 設定されたタイマの時間が経過したことを示します。時間経過後には設定時間が設定値に戻り再度タイマ動作が開始されます。 <br />
+<br />
+
+=== 1分経過 ===
+:<code>bool TimeSwitch::hasLapsedOneMinutes(void)</code>
+:: タイマの設定時間が1分減った時にTrueになります。 <br /> 表示更新のトリガに使います。
+<br />
+
+=== タイマが動作しているかどうか ===
+:<code>bool TimeSwitch::isActive(void)</code>
+:: タイマが動作しているかどうかを返します。
+: 戻り値 
+:: True:動作中 / False:停止している
+<br />
