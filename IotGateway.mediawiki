@@ -1,1 +1,46 @@
-= test =
+= 概要 =
+外部機器に対してデータを送信するための機能です。 <br /> JSON形式でデータを出力するための処理を行い、UARTに作成したデータを出力します。
+受信には未対応です。
+
+= 動作 =
+HardwareSerialの派生クラスで、JSONフォーマットでのデータを作成するための関数などを追加して外部に出すデータを簡便に作成できるように設計しました。
+
+= 注意事項 =
+特にありません。
+
+= メソッド =
+
+== コンストラクタ ==
+:<code>IotGateway(uint32_t pin_rx, uint32_t pin_tx) : HardwareSerial(pin_rx, pin_tx){}</code>
+:: このクラスのインスタンスを作成するためにはシリアル通信のためのIOピン指定が必要です。HardwareSerialと同様のインスタンス化のための引数となります。 
+<br />
+
+== ペイロードの操作 ==
+=== クリア ===
+:<code>void IotGateway::clearPayload(void)</code>
+:: JSONデータを入れるペイロードをクリアします
+<br />
+
+=== セット ===
+:<code>void IotGateway::setPayload(const String& json)</code>
+:: JSONフォーマットのデータで直接ペイロードに書き込みます。 <br /> 通常使いません。
+<br />
+
+=== 追加 ===
+:1:<code>void IotGateway::addPayload(const String& key, const String& value);</code>
+:2:<code>void IotGateway::addPayload(const String& key, const int32_t& value);</code>
+:3:<code>void IotGateway::addPayload(const String& key, const float& value, const uint8_t& deciPlac);</code>
+    
+:: キーの名前とその値を指定して、ペイロードにデータを追加します。 <br /> データのフォーマットにより、1:文字列 2:整数 3:浮動小数点と使い分けます。浮動小数点では小数点以下の桁数を指定して出力します。　<br /> 通常は <code>clearPayload()</code> の後に、 <code>addPayload()</code> でデータを追加していくようにすればokです。
+<br />
+
+=== 読み出し ===
+:<code>String IotGateway::getPayload(void)</code>
+:: ペイロードを読み出します。内容に影響は与えません。戻り値はString型になります。
+<br />
+
+
+=== ペイロードの送信 ===
+:<code>void IotGateway::sendPayload(void)</code>
+:: ペイロードを送信します。送信後にペイロードはクリアされます。
+<br />
